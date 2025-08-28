@@ -1,0 +1,5 @@
+Controller (glue between View and Model)
+
+In JSF, your backing bean is the controller.
+Example: todoapp.web.TodoBean (@Named, @ViewScoped)
+that handles UI actions (add/update/delete), calls TaskDao, and exposes data (getTasks()) to the page.

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"> <!-- The PrimeFaces namespace -->
+
+
+<h:head>TodoList</h:head>
+
+<h:body>
+
+    <p:panel header="My To-Do List" style="width: 600px; margin: auto;">
+     <h:form>
+        <p:panelGrid columns="3">
+
+            <p:inputText value="#{todoBean.newTask}" />
+            <p:commandButton action="#{todoBean.addNewTask}" update="@form" value="submit"/>
+
+        </p:panelGrid>
+
+        <p:divider style="margin-top: 20px; margin-bottom: 20px;" />
+
+
+        <p:dataTable id="todoTable" var="task" value="#{todoBean.tasks}" emptyMessage="No tasks found. Add one!">
+
+            <p:column headerText="Done">
+                <p:selectBooleanCheckbox value="#{task.completed}">
+                    <p:ajax listener="#{todoBean.updateTask(task)}" update="todoTable" />
+                </p:selectBooleanCheckbox>
+            </p:column>
+
+
+            <p:column headerText="Task title">
+                <h:outputText value="#{task.title}" style="#{task.completed ? 'text-decoration: line-through; color: grey;' : ''}" />
+            </p:column>
+
+            <p:column headerText="status">
+                <h:outputText value="#{task.completed ? 'Done' : 'Pending'}" />
+            </p:column>
+
+            <p:column headerText="action">
+                 <p:commandButton action="#{todoBean.deleteTask(task)}" value="delete" update="todoTable" styleClass="ui-button-danger ui-button-flat"/>
+            </p:column>
+
+
+
+
+        </p:dataTable>
+     </h:form>
+    </p:panel>
+
+
+
+
+</h:body>
+
+
+</html>

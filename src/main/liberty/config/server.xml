@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="Default server">
+
+    <!-- Jakarta EE 10 Web Profile + JDBC -->
+    <featureManager>
+        <feature>webProfile-10.0</feature>
+        <feature>jdbc-4.2</feature>
+        <!-- faces-4.0 is already part of webProfile-10; you can add it explicitly if you like -->
+        <!-- <feature>faces-4.0</feature> -->
+    </featureManager>
+
+    <!-- HTTP/S endpoints -->
+    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443"/>
+
+    <!-- MySQL JDBC driver location -->
+    <!-- Point to where the plugin put the jar -->
+    <library id="MySqlLib">
+        <fileset dir="${server.config.dir}/lib/global" includes="mysql-connector-j-*.jar"/>
+    </library>
+
+
+
+    <!-- MySQL DataSource -->
+    <dataSource id="MySqlDataSource"
+                jndiName="jdbc/MySqlDS">
+        <!-- Point to the driver jar and class -->
+        <jdbcDriver libraryRef="MySqlLib"
+                    driverClassName="com.mysql.cj.jdbc.Driver"/>
+        <!-- Typical MySQL 8 properties -->
+        <properties databaseName="jsf_todo_app"
+                    serverName="localhost"
+                    portNumber="3306"
+                    user="prince"
+                    password="prince"
+                    />
+        <!-- Optional pool tuning -->
+        <connectionManager minPoolSize="2" maxPoolSize="20"/>
+    </dataSource>
+
+    <!-- Deploy your app -->
+    <webApplication location="Project-1-JSF.war" contextRoot="/Project-1-JSF"/>
+</server>

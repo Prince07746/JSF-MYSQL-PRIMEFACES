@@ -1,0 +1,5 @@
+DAO / Repository (Model – persistence layer)
+
+A class that talks to the DB using EntityManager.
+Example: todoapp.dao.TaskDao (@Stateless) with findAll(), save(), update(), delete().
+Hides SQL/JPA details from the rest of the app.

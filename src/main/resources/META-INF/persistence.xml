@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             version="3.0"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+
+    <!-- JTA-managed persistence unit -->
+    <persistence-unit name="MyPU" transaction-type="JTA">
+        <!-- Match the JNDI from server.xml -->
+        <jta-data-source>jdbc/MySqlDS</jta-data-source>
+
+        <!-- Let the container pick its default JPA provider (recommended).
+             If you bundle Hibernate or EclipseLink yourself, you can add a <provider> line. -->
+        <properties/>
+    </persistence-unit>
+
+</persistence>

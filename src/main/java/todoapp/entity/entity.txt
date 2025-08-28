@@ -1,0 +1,5 @@
+Entity (Model – domain data)
+
+A plain class mapped to a DB table with JPA.
+Example: todoapp.entity.Task with @Entity, fields id, title, done.
+Represents what your app works with.

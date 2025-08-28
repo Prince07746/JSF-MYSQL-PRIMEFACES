@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"> <!-- The PrimeFaces namespace -->
+<h:head>Calculator</h:head>
+
+<h:body style="padding: 20px;">
+
+    <p:panel header="Calculator">
+        <h:form>
+            <p:panelGrid columns="2" style="margin-bottom: 20px;" styleClass="ui-noborder">
+               <p:outputLabel for="num1" value="number: 1"/>
+               <p:inputText id="num1" value="#{calculatorBean.number1}" required="true "/>
+
+                <p:outputLabel for="num2" value="number: 2" />
+                <p:inputText id="num2" value="#{calculatorBean.number2}" required="true "/>
+
+                <h:outputText value=""/>
+
+                <h:panelGroup >
+                <p:commandButton  action="#{calculatorBean.add}" update="@form" value="+" style="margin-right: 10px;" styleClass="ui-button-success"/>
+                <p:commandButton action="#{calculatorBean.subtract}" update="@form" value="-" style="margin-right: 10px;" styleClass="ui-button-warning"/>
+                <p:commandButton action="#{calculatorBean.multiply}" update="@form" value="/" style="margin-right: 10px;"/>
+                <p:commandButton action="#{calculatorBean.divide}" update="@form" value="*" style="margin-right: 10px;"/>
+                </h:panelGroup>
+
+                <p:separator style="width:100%; grid-column: 1 / span 2;"/>
+                <h:outputText value=""/>
+
+                <h:outputText value="Result:" style="font-size: 1.5em; font-weight: bold;"/>
+                <h:outputText value="#{calculatorBean.result}" style="font-size: 1.5em; font-weight: bold; color: #007bff;"/>
+
+
+            </p:panelGrid>
+        </h:form>
+    </p:panel>
+
+
+</h:body>
+
+
+
+
+
+</html>

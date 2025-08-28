@@ -1,0 +1,4 @@
+View (the V in MVC)
+
+Your .xhtml Facelets pages (PrimeFaces components, etc.).
+They bind to controller properties/methods: #{todoBean.tasks}, #{todoBean.addNewTask}.
