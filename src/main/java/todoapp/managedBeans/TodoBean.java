@@ -6,7 +6,9 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import todoapp.dao.TaskDao;
+import todoapp.dao.UserDao;
 import todoapp.entity.Task;
+import todoapp.entity.User;
 
 import java.io.Serializable;
 import java.util.List;
@@ -22,17 +24,27 @@ public class TodoBean implements Serializable {
     @Inject
     private TaskDao taskDao;
 
+    @Inject
+    private LoginBean loginBean;  // Inject the session-scoped LoginBean
+
+    @Inject
+    private UserDao userDAO; // We need this to call the find method
+
+
 
     @PostConstruct
-    public void init(){
-        tasks = taskDao.findAll();
+    public void init() {
+        // Load tasks for the currently logged-in user
+        tasks = taskDao.findByUser(loginBean.getCurrentUser());
     }
-
 
     public void addNewTask(){
         if(newTask != null && !newTask.isEmpty()){
-            taskDao.save(new Task(newTask));
-            tasks = taskDao.findAll();
+            User loggeduser = userDAO.find(loginBean.getCurrentUser().getId());
+            Task task = new Task(newTask);
+            task.setOwner(loggeduser);
+            taskDao.save(task);
+            tasks = taskDao.findByUser(loginBean.getCurrentUser());
         }
     }
 

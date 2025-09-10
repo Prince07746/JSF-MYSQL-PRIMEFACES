@@ -19,6 +19,12 @@ public class Task implements Serializable {
     @Column(name = "completed")
     private boolean isCompleted;
 
+    @ManyToOne(fetch = FetchType.LAZY,cascade = {CascadeType.MERGE, CascadeType.REFRESH})
+    @JoinColumn(name = "user_id")
+    private User owner;
+
+
+
     // A no-argument constructor is required by JPA
     public Task() {
     }
@@ -55,5 +61,11 @@ public class Task implements Serializable {
         this.isCompleted = completed;
     }
 
+    public User getOwner() {
+        return owner;
+    }
 
+    public void setOwner(User owner) {
+        this.owner = owner;
+    }
 }

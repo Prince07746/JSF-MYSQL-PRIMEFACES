@@ -5,11 +5,14 @@
       xmlns:p="http://primefaces.org/ui"> <!-- The PrimeFaces namespace -->
 
 
-<h:head>TodoList</h:head>
+<h:head></h:head>
 
 <h:body>
 
     <p:panel header="My To-Do List" style="width: 600px; margin: auto;">
+        <p:panelGrid column="5" styleClass="ui-noborder">
+            <h:link outcome="dashboard" value="dashboard" styleClass="ui-button-success" style="font-size: 12px;"/>
+        </p:panelGrid>
      <h:form>
         <p:panelGrid columns="3">
 

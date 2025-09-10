@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Dashboard</title>
+</h:head>
+<h:body style="padding: 20px;">
+
+    <!-- This whole panel will ONLY be displayed if the user is logged in -->
+    <p:panel header="Main Dashboard" rendered="#{loginBean.isLoggedIn()}" style="width: 90%">
+        <h:form>
+            <h3>
+                Welcome back,
+                <h:outputText value="#{loginBean.currentUser.username}"/>!
+            </h3>
+            <p>You have successfully logged in.</p>
+
+            <p:commandButton value="Logout" action="#{loginBean.logout}"/>
+        </h:form>
+
+        <p:panelGrid column="5" styleClass="ui-noborder">
+            <h:link outcome="todo" value="Task List" styleClass="ui-button-success" style="font-size: 12px;"/>
+            <h:link outcome="calculator" value="Calculator"  styleClass="ui-button-warning" style="font-size: 12px;"/>
+        </p:panelGrid>
+
+    </p:panel>
+
+    <!-- This message is ONLY shown if the user is NOT logged in -->
+    <p:panel header="Access Denied" rendered="#{!loginBean.isLoggedIn()}">
+        <p>You are not logged in. Please go to the login page.</p>
+        <br/>
+        <h:link outcome="login" value="Go to Login Page"/>
+    </p:panel>
+
+</h:body>
+</html>

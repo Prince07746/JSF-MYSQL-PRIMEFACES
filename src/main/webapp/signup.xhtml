@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Signup</title>
+</h:head>
+
+<h:body style="padding: 20px;">
+
+    <p:panel header="Sign up" style="width: 700px">
+        <h:form id="signupForm">
+            <!-- This component displays messages added from the bean -->
+            <p:messages id="messages" showDetail="true" closable="true">
+                <p:autoUpdate/>
+            </p:messages>
+
+            <p:panelGrid columns="2" styleClass="ui-noborder">
+                <p:outputLabel for="username" value="Username:"/>
+                <p:inputText id="username" value="#{registrationBean.username}" required="true"/>
+
+                <p:outputLabel for="password" value="Password:"/>
+                <p:password id="password" value="#{registrationBean.password}" required="true"/>
+
+                <p:outputLabel for="confirmPassword" value="confirm password:"/>
+                <p:password id="confirmPassword" value="#{registrationBean.confirmPassword}" required="true"/>
+
+                <h:outputText value=""/>
+                <p:commandButton value="Sign up" action="#{registrationBean.register}" update="@form"/>
+
+
+            </p:panelGrid>
+
+        </h:form>
+        <p:button style="background-color: gray; font-size: 12px;" value="Login" outcome="/login.xhtml" />
+    </p:panel>
+
+</h:body>
+
+
+</html>
